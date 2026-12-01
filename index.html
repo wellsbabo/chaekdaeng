@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>책댕 | 읽고 싶은 책, 코기가 물어와요</title>
+<meta name="description" content="서점에서 찰칵 한 번이면, 읽고 싶은 책을 코기가 물어와요. 책댕 출시 알림을 받아보세요." />
+<meta property="og:title" content="책댕 | 읽어멍" />
+<meta property="og:description" content="서점에서 찰칵 📸 읽고 싶은 책, 코기가 물어와요. 출시 알림 받기" />
+<meta property="og:image" content="og.png" />
+<meta name="theme-color" content="#FFFBF5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="img/fetch.webp" />
+<style>
+  :root{
+    --orange:#F4AE6A; --cream:#FDEFD9; --pink:#F9CFC0;
+    --teal:#2A7F8F; --teal-d:#1E6170; --teal-l:#E6F3F5;
+    --bg:#FFFBF5; --ink:#1F2328; --sub:#5B616B; --line:#EFE7DA;
+    --display:"Jua","Noto Sans KR",system-ui,sans-serif;
+    --sans:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .display{font-family:var(--display);font-weight:400;letter-spacing:-0.01em}
+
+  /* ───────── 히어로 ───────── */
+  .hero{position:relative;padding:40px 0 30px;
+    background:radial-gradient(110% 60% at 80% 0%, #FFE9C9 0%, rgba(255,233,201,0) 60%),
+               radial-gradient(90% 50% at 0% 30%, var(--teal-l) 0%, rgba(230,243,245,0) 60%), var(--bg)}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+  .hero-copy{text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:var(--teal-l);color:var(--teal-d);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  h1{font-size:34px;line-height:1.3;margin-bottom:12px}
+  h1 em{font-style:normal;color:var(--teal)}
+  .lead{color:var(--sub);font-size:16px;margin-bottom:24px}
+
+  /* 폼 */
+  .signup{background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(42,127,143,.12);max-width:420px;margin:0 auto;position:relative}
+  .signup form{display:flex;flex-direction:column;gap:8px}
+  .signup input[type=email]{width:100%;font:inherit;font-size:16px;padding:15px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);outline:none;transition:border-color .15s}
+  .signup input[type=email]:focus{border-color:var(--teal)}
+  .btn{font-family:var(--display);font-size:19px;color:#fff;background:var(--teal);border:0;border-radius:999px;padding:14px;cursor:pointer;transition:transform .12s,background .15s}
+  .btn:hover{background:var(--teal-d)}
+  .btn:active{transform:scale(.95)}
+  .btn:disabled{opacity:.6}
+  .consent{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12.5px;color:var(--sub);margin-top:6px}
+  .consent input{margin-top:3px;accent-color:var(--teal);width:15px;height:15px;flex-shrink:0}
+  .consent a{color:var(--sub)}
+  .msg{font-size:13.5px;min-height:18px;color:#C2412D;text-align:left;padding-left:6px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0}
+  .done{display:none;text-align:center;padding:4px 0}
+  .done img{width:110px;margin:0 auto 6px}
+  .done h3{font-family:var(--display);font-weight:400;font-size:22px}
+  .done p{color:var(--sub);font-size:14.5px}
+
+  /* 히어로 비주얼 */
+  .hero-visual{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
+  .hero-visual .trot{position:absolute;bottom:0;left:calc(50% + 78px);width:104px;z-index:3;animation:trot .7s ease-in-out infinite;transform-origin:bottom center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.08))}
+  @keyframes trot{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+  .blob{position:absolute;width:300px;height:300px;border-radius:50%;background:var(--cream);top:40px;z-index:0}
+
+  /* ───────── 폰 목업 ───────── */
+  .phone{position:relative;width:250px;aspect-ratio:9/19.3;border-radius:42px;background:#fff;padding:9px;z-index:2;
+    box-shadow:0 0 0 2px #E9E1D3, 0 24px 50px rgba(31,35,40,.16), inset 0 0 0 1px #F4EEE4}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--bg);font-size:11px}
+  .island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:76px;height:22px;border-radius:20px;background:#1F2328;z-index:20}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 0 22px;height:34px;font-weight:700;font-size:11px;position:relative;z-index:10}
+  .status .bat{width:20px;height:10px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+  .status .bat::after{content:"";position:absolute;inset:1.5px;right:4px;background:currentColor;border-radius:1px}
+  .app-head{padding:8px 16px 6px;display:flex;justify-content:space-between;align-items:flex-end}
+  .app-head h4{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1}
+  .app-head small{color:var(--sub);font-size:10.5px}
+  .tabbar{position:absolute;bottom:0;left:0;right:0;height:62px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:10px;z-index:8}
+  .tabbar span{font-size:9.5px;color:#A0A6AE;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .tabbar span b{font-size:16px;line-height:1;filter:grayscale(1);opacity:.6}
+  .tabbar span.on{color:var(--teal);font-weight:700}
+  .tabbar span.on b{filter:none;opacity:1}
+  .tabbar .snap{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-top:-22px;box-shadow:0 6px 14px rgba(42,127,143,.35)}
+
+  /* 책 표지 (가상의 책) */
+  .cover{position:relative;border-radius:4px 7px 7px 4px;aspect-ratio:2/3;padding:8px 6px;color:#fff;font-family:var(--display);font-size:11px;line-height:1.25;overflow:hidden;
+    box-shadow:0 3px 8px rgba(31,35,40,.12)}
+  .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:rgba(0,0,0,.12)}
+  .cover::after{content:"";position:absolute;left:8px;right:8px;bottom:12px;height:2px;background:currentColor;opacity:.5}
+  .c1{background:var(--teal)} .c2{background:#E8D9BF;color:#6B5A43} .c3{background:var(--teal-d)}
+  .c4{background:#F2C9A5;color:#7A4E2D} .c5{background:#B9DCE1;color:var(--teal-d)} .c6{background:#F5E9D3;color:#7C6A4F}
+
+  /* 화면 1: 책장 */
+  .shelf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 9px;padding:6px 16px}
+  .shelf-grid .cover.new{animation:drop 5s ease-in-out infinite}
+  @keyframes drop{0%,30%{transform:translateY(-14px) scale(.6);opacity:0}40%{transform:translateY(0) scale(1.08);opacity:1}46%,100%{transform:scale(1);opacity:1}}
+  .chips{display:flex;gap:6px;padding:4px 16px 4px}
+  .chip{font-size:10px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--sub)}
+  .chip.on{background:var(--teal-l);border-color:transparent;color:var(--teal-d);font-weight:700}
+  .peek-head{position:absolute;top:36px;right:8px;width:58px;animation:peek 4s ease-in-out infinite;transform-origin:bottom center}
+  @keyframes peek{0%,60%,100%{transform:translateY(0) rotate(0)}70%{transform:translateY(-4px) rotate(-6deg)}80%{transform:translateY(0) rotate(4deg)}}
+  .toast{position:absolute;left:12px;right:12px;bottom:72px;background:#fff;border-radius:18px;padding:8px 12px 8px 8px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(31,35,40,.14);z-index:9;font-weight:700;font-size:11.5px}
+  .toast img{width:38px}
+  .toast small{display:block;font-weight:500;color:var(--sub);font-size:10px}
+  .s-shelf .toast{animation:toastIn 5s ease-in-out infinite}
+  @keyframes toastIn{0%,32%{transform:translateY(30px);opacity:0}42%,85%{transform:translateY(0);opacity:1}95%,100%{transform:translateY(10px);opacity:0}}
+
+  /* 화면 2: 찰칵 카메라 */
+  .s-cam{background:#2B2F33}
+  .s-cam .status{color:#fff}
+  .viewfinder{position:absolute;inset:0;bottom:120px}
+  .viewfinder img{width:100%;height:100%;object-fit:cover;object-position:78% 55%}
+  .frame{position:absolute;left:24%;right:18%;top:28%;bottom:22%}
+  .frame i{position:absolute;width:22px;height:22px;border:3px solid #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+  .frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:8px}
+  .frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:8px}
+  .frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:8px}
+  .frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
+  .frame{animation:focus 4.5s ease-in-out infinite}
+  @keyframes focus{0%,20%{transform:scale(1.12);opacity:.6}35%,100%{transform:scale(1);opacity:1}}
+  .cam-hint{position:absolute;top:44px;left:50%;transform:translateX(-50%);background:rgba(31,35,40,.55);color:#fff;font-size:10.5px;padding:5px 12px;border-radius:999px;white-space:nowrap;z-index:5}
+  .cam-bar{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--bg);display:flex;align-items:center;justify-content:space-around;padding-bottom:12px}
+  .shutter{width:62px;height:62px;border-radius:50%;border:4px solid var(--teal);display:flex;align-items:center;justify-content:center}
+  .shutter i{width:48px;height:48px;border-radius:50%;background:var(--teal);animation:press 4.5s ease-in-out infinite}
+  @keyframes press{0%,44%,56%,100%{transform:scale(1)}50%{transform:scale(.82)}}
+  .thumb{width:36px;height:36px;border-radius:10px;overflow:hidden;background:var(--teal);animation:thumbPop 4.5s ease-in-out infinite}
+  @keyframes thumbPop{0%,52%{transform:scale(.5);opacity:0}62%{transform:scale(1.15);opacity:1}70%,100%{transform:scale(1);opacity:1}}
+  .cam-corgi{width:46px;transform-origin:bottom center;animation:wink 4.5s ease-in-out infinite}
+  @keyframes wink{0%,48%,60%,100%{transform:scale(1)}53%{transform:scale(1.12)}}
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:15;pointer-events:none;animation:flash 4.5s ease-out infinite}
+  @keyframes flash{0%,49%{opacity:0}51%{opacity:.9}62%,100%{opacity:0}}
+  .found{position:absolute;left:12px;right:12px;bottom:130px;background:#fff;border-radius:16px;padding:8px 10px;display:flex;gap:9px;align-items:center;z-index:12;box-shadow:0 8px 20px rgba(0,0,0,.18);animation:found 4.5s ease-out infinite}
+  .found .cover{width:34px;font-size:7px;padding:4px}
+  .found b{font-size:11.5px;display:block}
+  .found small{color:var(--sub);font-size:10px}
+  .found .add{margin-left:auto;background:var(--teal);color:#fff;font-size:10px;font-weight:700;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  @keyframes found{0%,58%{transform:translateY(20px);opacity:0}68%,94%{transform:translateY(0);opacity:1}100%{opacity:0}}
+
+  /* 화면 3: 오늘 뭐 읽지 */
+  .pick{padding:6px 16px;text-align:center}
+  .pick .bubble{display:inline-block;background:#fff;border-radius:18px;padding:8px 14px;font-family:var(--display);font-size:14px;box-shadow:0 4px 12px rgba(31,35,40,.08);position:relative;margin-top:4px}
+  .pick .bubble::after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+  .pick-stage{position:relative;height:200px;margin-top:12px;display:flex;justify-content:center;align-items:flex-end}
+  .pick-stage .sit{width:118px;position:relative;z-index:2}
+  .pick-card{position:absolute;top:0;left:50%;width:84px;margin-left:-42px;z-index:1}
+  .pick-card .cover{font-size:12px;transition:background .15s}
+  .pick-card{animation:float 3s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-6px) rotate(2deg)}}
+  .pick-info{margin-top:10px}
+  .pick-info b{font-size:13px;display:block}
+  .pick-info small{color:var(--sub)}
+  .pick-btns{display:flex;gap:8px;padding:12px 16px 0}
+  .pick-btns span{flex:1;padding:10px;border-radius:999px;font-weight:700;font-size:11.5px;text-align:center}
+  .pick-btns .ghost{background:var(--teal-l);color:var(--teal-d)}
+  .pick-btns .solid{background:var(--teal);color:#fff}
+
+  /* 화면 4: 도서관 */
+  .sniff-row{display:flex;align-items:flex-end;gap:6px;padding:4px 14px 0}
+  .sniff-row img{width:70px;animation:sniff 1.4s ease-in-out infinite;transform-origin:bottom center}
+  @keyframes sniff{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateY(-2px)}50%{transform:rotate(2deg)}}
+  .sniff-row .bubble{background:#fff;border-radius:16px 16px 16px 4px;padding:8px 12px;font-family:var(--display);font-size:13px;box-shadow:0 4px 12px rgba(31,35,40,.08);margin-bottom:28px}
+  .book-mini{display:flex;gap:10px;align-items:center;margin:8px 14px;background:#fff;border-radius:18px;padding:10px}
+  .book-mini .cover{width:40px;font-size:7.5px;padding:5px}
+  .book-mini b{font-size:12px;display:block}
+  .book-mini small{color:var(--sub);font-size:10px}
+  .lib{margin:0 14px;background:#fff;border-radius:18px;overflow:hidden}
+  .lib-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .lib-row:last-child{border:0}
+  .lib-row b{font-size:11.5px;display:block}
+  .lib-row small{color:var(--sub);font-size:10px}
+  .tag{font-size:9.5px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .tag.ok{background:var(--teal-l);color:var(--teal-d)}
+  .tag.no{background:#F3EEE6;color:#9A8F80}
+  .lib-row.hl{animation:hl 3s ease-in-out infinite}
+  @keyframes hl{0%,100%{background:#fff}50%{background:#F2FAFB}}
+  .noti{margin:10px 14px 0;font-size:10.5px;color:var(--sub);display:flex;align-items:center;gap:6px}
+  .toggle{width:30px;height:17px;border-radius:999px;background:var(--teal);position:relative;flex-shrink:0}
+  .toggle::after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+
+  /* 화면 5: 타이머 */
+  .s-timer{background:linear-gradient(180deg,#FFF4E3 0%,var(--bg) 55%)}
+  .timer-book{text-align:center;margin-top:6px;color:var(--sub);font-size:11px}
+  .timer-book b{color:var(--ink);font-size:13px;display:block}
+  .timer{font-family:var(--display);font-size:46px;text-align:center;letter-spacing:1px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .read-wrap{display:flex;justify-content:center;margin-top:8px}
+  .read-wrap img{width:170px;animation:breathe 3.2s ease-in-out infinite;transform-origin:bottom center}
+  @keyframes breathe{50%{transform:scaleY(1.025)}}
+  .progress{margin:14px 22px 0;height:8px;border-radius:999px;background:#F1E8DA;overflow:hidden}
+  .progress i{display:block;height:100%;width:72%;background:var(--teal);border-radius:999px}
+  .prog-label{display:flex;justify-content:space-between;margin:6px 22px 0;font-size:10px;color:var(--sub)}
+  .timer-btns{display:flex;justify-content:center;gap:10px;margin-top:14px}
+  .timer-btns span{padding:9px 18px;border-radius:999px;font-weight:700;font-size:11.5px}
+  .timer-btns .ghost{background:var(--teal-l);color:var(--teal-d)}
+  .timer-btns .solid{background:var(--teal);color:#fff}
+
+  /* ───────── 장면 밴드 ───────── */
+  .scene{padding:56px 0 20px}
+  .scene-card{position:relative;border-radius:28px;overflow:hidden;max-width:560px;margin:0 auto;box-shadow:0 16px 40px rgba(31,35,40,.10)}
+  .scene-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .scene-card .cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,251,245,.94);border-radius:20px;padding:14px 16px;backdrop-filter:blur(4px)}
+  .scene-card .cap h2{font-size:21px;line-height:1.35}
+  .scene-card .cap p{font-size:14px;color:var(--sub);margin-top:2px}
+
+  /* ───────── 기능 섹션 ───────── */
+  .feat{padding:60px 0 10px}
+  .feat-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+  .feat-copy{text-align:center}
+  .step{display:inline-block;font-family:var(--display);font-size:14px;color:var(--teal);background:var(--teal-l);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+  .feat h2{font-size:28px;line-height:1.35;margin-bottom:10px}
+  .feat p{color:var(--sub);font-size:15.5px;max-width:380px;margin:0 auto}
+  .feat .phone-wrap{display:flex;justify-content:center;position:relative}
+  .feat .phone-wrap::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--cream);top:50%;left:50%;transform:translate(-50%,-50%);z-index:0}
+  .feat:nth-of-type(even) .phone-wrap::before{background:var(--teal-l)}
+
+  /* ───────── 하단 CTA ───────── */
+  .final{padding:80px 0 40px;text-align:center}
+  .final h2{font-size:28px;line-height:1.35;margin-bottom:8px}
+  .final p.sub{color:var(--sub);margin-bottom:96px}
+  .final .signup{padding-top:28px}
+  .final .peek-top{position:absolute;width:118px;left:50%;margin-left:-59px;top:-78px;z-index:-1;animation:peekUp 3.5s ease-in-out infinite}
+  @keyframes peekUp{0%,100%{transform:translateY(6px)}50%{transform:translateY(0)}}
+  footer{text-align:center;font-size:12.5px;color:#9AA0A8;padding:24px 0 44px}
+  footer a{color:var(--teal);text-decoration:none;font-weight:700}
+
+  /* 등장 */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* 개인정보 */
+  dialog{border:0;border-radius:22px;padding:24px;max-width:420px;width:calc(100% - 40px);color:var(--ink);margin:auto}
+  dialog::backdrop{background:rgba(31,35,40,.4)}
+  dialog h4{font-size:17px;margin-bottom:12px}
+  dialog table{width:100%;font-size:14px;border-collapse:collapse;margin-bottom:12px}
+  dialog td{padding:8px 4px;border-bottom:1px solid #EEE;vertical-align:top}
+  dialog td:first-child{color:var(--sub);width:34%}
+  dialog p{font-size:13px;color:var(--sub);margin-bottom:16px}
+  dialog .btn{width:100%;font-size:16px;padding:12px}
+
+  /* 데스크톱 */
+  @media (min-width:860px){
+    .hero{padding:70px 0 50px}
+    .hero-grid{grid-template-columns:1.05fr .95fr}
+    .hero-copy{text-align:left}
+    h1{font-size:46px}
+    .lead{font-size:18px}
+    .signup{margin:0}
+    .phone{width:280px}
+    .hero-visual .trot{left:calc(50% - 250px);width:160px;bottom:10px}
+    .blob{width:380px;height:380px}
+    .feat-grid{grid-template-columns:1fr 1fr;gap:60px}
+    .feat-copy{text-align:left}
+    .feat p{margin:0}
+    .feat:nth-of-type(even) .feat-copy{order:2}
+    .feat h2{font-size:34px}
+    .feat .phone-wrap::before{width:340px;height:340px}
+    .final .signup{margin:0 auto}
+  }
+  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+
+<!-- ───────── 히어로 ───────── -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><i></i>출시 준비 중 · 대기자 모집</span>
+      <h1 class="display">서점에서 찰칵 한 번,<br><em>읽고 싶은 책</em>은<br>코기가 물어와요</h1>
+      <p class="lead">표지만 찍으면 내 책장에 쏙.<br>뭘 읽을지 고민될 땐 책댕이 골라줘요.</p>
+      <div class="signup" id="signup">
+        <form class="js-form" novalidate>
+          <input type="email" name="email" placeholder="이메일 주소" autocomplete="email" inputmode="email" required />
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn">출시 알림 받기</button>
+          <div class="msg" role="status"></div>
+          <label class="consent"><input type="checkbox" name="agree" checked /><span>출시 알림을 위한 이메일 수집에 동의해요. <a href="#" class="js-privacy">자세히</a></span></label>
+        </form>
+        <div class="done"><img src="img/cheer.webp" alt="" /><h3>코기가 이메일을 물어 갔어요!</h3><p>출시하면 제일 먼저 알려줄게멍</p></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="blob"></div>
+      <img class="trot" src="img/fetch.webp" alt="책을 물고 총총 달려오는 코기 책댕" />
+      <!-- 책장 화면 -->
+      <div class="phone"><div class="screen s-shelf">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span class="bat"></span></div>
+        <img class="peek-head" src="img/peek.webp" alt="" />
+        <div class="app-head"><div><small>읽고 싶은 책</small><h4>내 책장 12</h4></div></div>
+        <div class="chips"><span class="chip on">전체</span><span class="chip">서점에서</span><span class="chip">추천받음</span></div>
+        <div class="shelf-grid">
+          <div class="cover c1 new">바다 쪽<br>창문</div>
+          <div class="cover c2">오후 세 시의 빵</div>
+          <div class="cover c3">작은 별의 지도</div>
+          <div class="cover c6">고요한<br>산책</div>
+          <div class="cover c5">숲으로 간 편지</div>
+          <div class="cover c4">여름의<br>책방</div>
+          <div class="cover c2">나무 아래 의자</div>
+          <div class="cover c1">느린 우체통</div>
+          <div class="cover c6">구름 수집가</div>
+        </div>
+        <div class="toast"><img src="img/fetch.webp" alt="" /><div>코기가 물어 왔어요!<small>「바다 쪽 창문」 내 책장에 저장</small></div></div>
+        <div class="tabbar"><span class="on"><b>📚</b>책장</span><span class="snap">📷</span><span><b>📖</b>기록</span></div>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ───────── 공감 장면 ───────── -->
+  <section class="scene wrap reveal">
+    <div class="scene-card">
+      <img src="img/scene_bookstore.webp" alt="햇살 아래 책 가판대에서 책 표지를 찍는 코기" loading="lazy" />
+      <div class="cap"><h2 class="display">서점 가면 일단 표지부터 찍는 사람?</h2><p>사진첩에 묻힌 그 책들, 이제 책댕이 챙겨요.</p></div>
+    </div>
+  </section>
+
+  <!-- ───────── 1. 찰칵 ───────── -->
+  <section class="feat">
+    <div class="wrap feat-grid">
+      <div class="feat-copy reveal">
+        <span class="step">01 찰칵 저장</span>
+        <h2 class="display">표지만 찍으면<br>책 정보가 따라와요</h2>
+        <p>제목 검색할 필요 없이 찰칵. 책댕이 어떤 책인지 찾아서 내 책장에 물어다 놔요.</p>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone"><div class="screen s-cam">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"></span></div>
+          <div class="viewfinder"><img src="img/scene_bookstore.webp" alt="" loading="lazy" /><div class="frame"><i></i><i></i><i></i><i></i></div></div>
+          <div class="cam-hint">표지를 네모 안에 맞춰 주세요</div>
+          <div class="found"><div class="cover c1">바다 쪽 창문</div><div><b>바다 쪽 창문</b><small>찾았어요! · 소설</small></div><span class="add">책장에 담기</span></div>
+          <div class="cam-bar">
+            <div class="thumb"></div>
+            <div class="shutter"><i></i></div>
+            <img class="cam-corgi" src="img/snap_flash.webp" alt="" />
+          </div>
+          <div class="flash"></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 2. 오늘 뭐 읽지 ───────── -->
+  <section class="feat">
+    <div class="wrap feat-grid">
+      <div class="feat-copy reveal">
+        <span class="step">02 오늘 뭐 읽지?</span>
+        <h2 class="display">쌓아만 둔 책,<br>코기가 한 권 골라줘요</h2>
+        <p>사는 거랑 읽는 건 다른 취미니까. 고민될 땐 책댕한테 맡겨요.</p>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"></span></div>
+          <div class="pick">
+            <div class="bubble">오늘은 이 책 어때멍?</div>
+            <div class="pick-stage">
+              <div class="pick-card"><div class="cover c3 js-shuffle">작은 별의 지도</div></div>
+              <img class="sit" src="img/sit.webp" alt="" />
+            </div>
+            <div class="pick-info"><b class="js-shuffle-title">작은 별의 지도</b><small>3주 전 서점에서 찰칵</small></div>
+          </div>
+          <div class="pick-btns"><span class="ghost">다시 뽑기</span><span class="solid">읽기 시작</span></div>
+          <div class="tabbar"><span class="on"><b>📚</b>책장</span><span class="snap">📷</span><span><b>📖</b>기록</span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 3. 도서관 ───────── -->
+  <section class="feat">
+    <div class="wrap feat-grid">
+      <div class="feat-copy reveal">
+        <span class="step">03 도서관 킁킁</span>
+        <h2 class="display">사기 전에,<br>근처 도서관부터 킁킁</h2>
+        <p>찜한 책이 가까운 도서관에 있는지 바로 보여줘요. 대출 가능해지면 알려줄게요.</p>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"></span></div>
+          <div class="sniff-row"><img src="img/sniff.webp" alt="" /><div class="bubble">킁킁, 여기 있다멍!</div></div>
+          <div class="book-mini"><div class="cover c5">숲으로 간 편지</div><div><b>숲으로 간 편지</b><small>내 책장 · 3일 전 저장</small></div></div>
+          <div class="lib">
+            <div class="lib-row hl"><div><b>동네 작은도서관</b><small>도보 6분 · 0.4km</small></div><span class="tag ok">대출 가능</span></div>
+            <div class="lib-row"><div><b>구립 중앙도서관</b><small>버스 12분 · 2.1km</small></div><span class="tag ok">대출 가능</span></div>
+            <div class="lib-row"><div><b>시립 어린이·청소년관</b><small>3.4km</small></div><span class="tag no">대출 중</span></div>
+          </div>
+          <div class="noti"><span class="toggle"></span>대출 가능해지면 코기가 알려줘요</div>
+          <div class="tabbar"><span class="on"><b>📚</b>책장</span><span class="snap">📷</span><span><b>📖</b>기록</span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 4. 타이머·완독 ───────── -->
+  <section class="feat">
+    <div class="wrap feat-grid">
+      <div class="feat-copy reveal">
+        <span class="step">04 같이 읽기</span>
+        <h2 class="display">읽는 동안 옆에서<br>코기도 같이 읽어멍</h2>
+        <p>독서 타이머를 켜면 책댕이 옆에 엎드려 같이 읽어요. 다 읽으면 같이 만세!</p>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone"><div class="screen s-timer">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"></span></div>
+          <div class="timer-book">지금 읽는 책<b>오후 세 시의 빵</b></div>
+          <div class="timer js-timer">00:23:41</div>
+          <div class="read-wrap"><img src="img/read_lie.webp" alt="" /></div>
+          <div class="progress"><i></i></div>
+          <div class="prog-label"><span>187 / 260쪽</span><span>완독까지 73쪽</span></div>
+          <div class="timer-btns"><span class="ghost">일시정지</span><span class="solid">기록하기</span></div>
+          <div class="tabbar"><span><b>📚</b>책장</span><span class="snap">📷</span><span class="on"><b>📖</b>기록</span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 하단 CTA ───────── -->
+  <section class="final wrap reveal">
+    <h2 class="display">책댕이 곧 찾아갈게요</h2>
+    <p class="sub">출시 소식을 제일 먼저 받아보세요</p>
+    <div class="signup">
+      <img class="peek-top" src="img/peek.webp" alt="" />
+      <form class="js-form" novalidate>
+        <input type="email" name="email" placeholder="이메일 주소" autocomplete="email" inputmode="email" required />
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" class="btn">출시 알림 받기</button>
+        <div class="msg" role="status"></div>
+        <label class="consent"><input type="checkbox" name="agree" checked /><span>출시 알림을 위한 이메일 수집에 동의해요. <a href="#" class="js-privacy">자세히</a></span></label>
+      </form>
+      <div class="done"><img src="img/cheer.webp" alt="" /><h3>코기가 이메일을 물어 갔어요!</h3><p>출시하면 제일 먼저 알려줄게멍</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><a href="https://instagram.com/chaekdaeng" target="_blank" rel="noopener">@chaekdaeng</a> · 오늘도 읽어멍</footer>
+
+<dialog id="privacy">
+  <h4>개인정보 수집·이용 안내</h4>
+  <table>
+    <tr><td>수집 항목</td><td>이메일 주소</td></tr>
+    <tr><td>이용 목적</td><td>책댕 출시 및 베타 테스트 안내</td></tr>
+    <tr><td>보유 기간</td><td>출시 안내 후 3개월 또는 요청 시 즉시 삭제</td></tr>
+  </table>
+  <p>동의하지 않을 수 있으며, 이 경우 출시 알림을 받을 수 없어요. 삭제 요청: 인스타 DM @chaekdaeng</p>
+  <button type="button" class="btn" onclick="this.closest('dialog').close()">확인</button>
+</dialog>
+
+<script>
+  // ▼ Apps Script 웹 앱 배포 후 받은 URL로 교체
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbyZ8wolprgOTueez0MfhLx7NBTwp2o2FvpP-EWxXtbB9n8CQpYWrhEMRbeRMQh3GgHH/exec";
+
+  const params = new URLSearchParams(location.search);
+  const source = params.get("utm_source") || (document.referrer.includes("instagram") ? "instagram" : "direct");
+  const content = params.get("utm_content") || "";
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  document.querySelectorAll(".js-privacy").forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById("privacy").showModal(); });
+
+  function showDone(){ // 두 폼 모두 완료 상태로
+    document.querySelectorAll(".signup").forEach(s => {
+      s.querySelector("form").style.display = "none";
+      s.querySelector(".done").style.display = "block";
+    });
+  }
+  try { if (localStorage.getItem("cd_joined")) showDone(); } catch(e) {}
+
+  document.querySelectorAll(".js-form").forEach(form => {
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const msg = form.querySelector(".msg");
+      const btn = form.querySelector(".btn");
+      const email = form.email.value.trim();
+      msg.textContent = "";
+      if (form.website.value) return;
+      if (!EMAIL_RE.test(email)) { msg.textContent = "이메일 주소를 다시 확인해 주세요."; return; }
+      if (!form.agree.checked) { msg.textContent = "수집 동의에 체크해 주세요."; return; }
+      btn.disabled = true; btn.textContent = "코기가 물어가는 중…";
+      try {
+        await fetch(ENDPOINT, { method:"POST", mode:"no-cors",
+          body:new URLSearchParams({ email, source, content, ua:navigator.userAgent.slice(0,200) }) });
+        try { localStorage.setItem("cd_joined","1"); } catch(e) {}
+        showDone();
+      } catch (err) {
+        msg.textContent = "잠깐 문제가 생겼어요. 다시 시도해 주세요.";
+        btn.disabled = false; btn.textContent = "출시 알림 받기";
+      }
+    });
+  });
+
+  // 오늘 뭐 읽지: 표지 섞기 → 멈춤 반복
+  const books = [["c3","작은 별의 지도"],["c1","느린 우체통"],["c4","여름의 책방"],["c6","구름 수집가"],["c5","숲으로 간 편지"],["c2","오후 세 시의 빵"]];
+  const sh = document.querySelector(".js-shuffle"), st = document.querySelector(".js-shuffle-title");
+  let pick = 0;
+  function shuffle(){
+    let n = 0;
+    const t = setInterval(() => {
+      const [c, title] = books[(pick + n) % books.length];
+      sh.className = "cover js-shuffle " + c; sh.textContent = title;
+      if (++n > 9) { clearInterval(t); pick = (pick + n) % books.length; st.textContent = title; }
+    }, 110);
+  }
+  setInterval(shuffle, 4200);
+
+  // 독서 타이머
+  const tm = document.querySelector(".js-timer");
+  let sec = 23*60 + 41;
+  setInterval(() => { sec++; const h=String(Math.floor(sec/3600)).padStart(2,"0"), m=String(Math.floor(sec%3600/60)).padStart(2,"0"), s=String(sec%60).padStart(2,"0"); tm.textContent = `${h}:${m}:${s}`; }, 1000);
+
+  // 스크롤 등장
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold:.15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
