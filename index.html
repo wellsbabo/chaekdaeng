@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>책댕 | 읽고 싶은 책, 코기가 물어와요</title>
-<meta name="description" content="서점에서 찰칵 한 번이면, 읽고 싶은 책을 코기가 물어와요. 책댕 출시 알림을 받아보세요." />
+<title>책댕 | 찍으면 내 도서관에 있는지 알려주는 코기</title>
+<meta name="description" content="읽고 싶은 책 표지만 찍으면 내 서재에 쏙, 자주 가는 도서관에 있는지·지금 빌릴 수 있는지 바로 알려줘요. iPhone에서 무료로 시작하세요." />
 <meta property="og:title" content="책댕 | 읽어멍" />
-<meta property="og:description" content="서점에서 찰칵 📸 읽고 싶은 책, 코기가 물어와요. 출시 알림 받기" />
+<meta property="og:description" content="찰칵 📸 찍으면 내 도서관에 있는지 코기가 킁킁. iPhone 무료 · 안드로이드 곧 출시" />
 <meta property="og:image" content="og.png" />
 <meta name="theme-color" content="#FFFBF5" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,6 +60,19 @@
   .done h3{font-family:var(--display);font-weight:400;font-size:22px}
   .done p{color:var(--sub);font-size:14.5px}
 
+  /* 스토어 버튼 */
+  .stores{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+  .store-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#111;color:#fff;text-decoration:none;border-radius:999px;padding:13px 20px;transition:transform .12s}
+  .store-btn:active{transform:scale(.96)}
+  .store-btn svg{width:22px;height:22px;fill:#fff;flex-shrink:0}
+  .store-btn span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+  .store-btn small{font-size:11px;opacity:.8}
+  .store-btn b{font-size:18px;font-weight:700}
+  .free-note{font-size:12.5px;color:var(--sub);text-align:center}
+  .android-head{font-weight:700;font-size:14.5px;margin-bottom:8px;text-align:left;padding-left:6px;display:flex;align-items:center;gap:6px}
+  .android-head i{font-style:normal;background:#E9F6EC;color:#2E7D46;font-size:11.5px;padding:2px 8px;border-radius:999px}
+  .btn.sm{font-size:17px;padding:12px}
+
   /* 히어로 비주얼 */
   .hero-visual{position:relative;display:flex;justify-content:center;padding:10px 0 20px}
   .hero-visual .trot{position:absolute;bottom:0;left:calc(50% + 78px);width:104px;z-index:3;animation:trot .7s ease-in-out infinite;transform-origin:bottom center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.08))}
@@ -97,7 +110,7 @@
   .shelf-grid .cover.new{animation:drop 5s ease-in-out infinite}
   @keyframes drop{0%,30%{transform:translateY(-14px) scale(.6);opacity:0}40%{transform:translateY(0) scale(1.08);opacity:1}46%,100%{transform:scale(1);opacity:1}}
   .chips{display:flex;gap:6px;padding:4px 16px 4px}
-  .chip{font-size:10px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--sub)}
+  .chip{font-size:10px;padding:4px 9px;white-space:nowrap;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--sub)}
   .chip.on{background:var(--teal-l);border-color:transparent;color:var(--teal-d);font-weight:700}
   .peek-head{position:absolute;top:36px;right:8px;width:58px;animation:peek 4s ease-in-out infinite;transform-origin:bottom center}
   @keyframes peek{0%,60%,100%{transform:translateY(0) rotate(0)}70%{transform:translateY(-4px) rotate(-6deg)}80%{transform:translateY(0) rotate(4deg)}}
@@ -179,7 +192,38 @@
   .toggle{width:30px;height:17px;border-radius:999px;background:var(--teal);position:relative;flex-shrink:0}
   .toggle::after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
 
-  /* 화면 5: 타이머 */
+  /* 화면 5: 책 기록 */
+  .rec{padding:4px 14px}
+  .rec-top{display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:10px}
+  .rec-top .cover{width:46px;font-size:8px;padding:5px}
+  .rec-top b{font-size:13px;display:block}
+  .rec-top small{color:var(--sub);font-size:10px}
+  .seg{display:flex;gap:4px;margin:10px 0 0;background:#fff;border-radius:999px;padding:3px}
+  .seg span{flex:1;text-align:center;font-size:10px;padding:5px 0;border-radius:999px;color:var(--sub)}
+  .seg span.on{background:var(--teal);color:#fff;font-weight:700;animation:segOn 6s ease-in-out infinite}
+  @keyframes segOn{0%,100%{transform:scale(1)}8%{transform:scale(1.08)}}
+  .rec-card{background:#fff;border-radius:16px;padding:9px 11px;margin-top:8px}
+  .rec-card h5{font-size:10px;color:var(--teal-d);font-weight:700;margin-bottom:2px;display:flex;justify-content:space-between}
+  .feat .rec-card p{max-width:none;margin:0;font-size:10.5px;line-height:1.45;color:var(--ink)}
+  .feat .rec-card.quote p{font-family:var(--display);font-size:11.5px}
+  .rec-card.quote{border-left:3px solid var(--orange)}
+  .rec-corgi{position:absolute;right:6px;bottom:66px;width:76px;z-index:9;animation:breathe 3.2s ease-in-out infinite;transform-origin:bottom center}
+  @keyframes breathe{50%{transform:scaleY(1.025)}}
+
+  /* 무료 / Pro */
+  .plans{padding:70px 0 10px;text-align:center}
+  .plans h2{font-size:28px;line-height:1.35;margin-bottom:8px}
+  .plans p.sub{color:var(--sub);margin-bottom:22px}
+  .plan-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:720px;margin:0 auto;text-align:left}
+  .plan{background:#fff;border-radius:22px;padding:20px 20px 16px;box-shadow:0 8px 24px rgba(31,35,40,.06)}
+  .plan h3{font-family:var(--display);font-weight:400;font-size:22px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .plan h3 i{font-style:normal;font-family:var(--sans);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d)}
+  .plan.pro h3 i{background:#FFE9C9;color:#9A5B1E}
+  .plan ul{list-style:none;font-size:14.5px;color:var(--sub)}
+  .plan li{padding:4px 0 4px 22px;position:relative}
+  .plan li::before{content:"🐾";position:absolute;left:0;font-size:12px;top:6px}
+
+  /* (구) 타이머 */
   .s-timer{background:linear-gradient(180deg,#FFF4E3 0%,var(--bg) 55%)}
   .timer-book{text-align:center;margin-top:6px;color:var(--sub);font-size:11px}
   .timer-book b{color:var(--ink);font-size:13px;display:block}
@@ -218,7 +262,7 @@
   .final{padding:80px 0 40px;text-align:center}
   .final h2{font-size:28px;line-height:1.35;margin-bottom:8px}
   .final p.sub{color:var(--sub);margin-bottom:96px}
-  .final .signup{padding-top:28px}
+  .final .stores{position:relative}
   .final .peek-top{position:absolute;width:118px;left:50%;margin-left:-59px;top:-78px;z-index:-1;animation:peekUp 3.5s ease-in-out infinite}
   @keyframes peekUp{0%,100%{transform:translateY(6px)}50%{transform:translateY(0)}}
   footer{text-align:center;font-size:12.5px;color:#9AA0A8;padding:24px 0 44px}
@@ -256,6 +300,9 @@
     .feat h2{font-size:34px}
     .feat .phone-wrap::before{width:340px;height:340px}
     .final .signup{margin:0 auto}
+    .stores{margin:0}
+    .final .stores{margin:0 auto}
+    .plan-grid{grid-template-columns:1fr 1fr}
   }
   @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
 </style>
@@ -266,31 +313,38 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="badge"><i></i>출시 준비 중 · 대기자 모집</span>
-      <h1 class="display">서점에서 찰칵 한 번,<br><em>읽고 싶은 책</em>은<br>코기가 물어와요</h1>
-      <p class="lead">표지만 찍으면 내 책장에 쏙.<br>뭘 읽을지 고민될 땐 책댕이 골라줘요.</p>
-      <div class="signup" id="signup">
-        <form class="js-form" novalidate>
-          <input type="email" name="email" placeholder="이메일 주소" autocomplete="email" inputmode="email" required />
-          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <button type="submit" class="btn">출시 알림 받기</button>
-          <div class="msg" role="status"></div>
-          <label class="consent"><input type="checkbox" name="agree" checked /><span>출시 알림을 위한 이메일 수집에 동의해요. <a href="#" class="js-privacy">자세히</a></span></label>
-        </form>
-        <div class="done"><img src="img/cheer.webp" alt="" /><h3>코기가 이메일을 물어 갔어요!</h3><p>출시하면 제일 먼저 알려줄게멍</p></div>
+      <span class="badge"><i></i>iPhone 출시 · 안드로이드 곧 출시</span>
+      <h1 class="display">서점에서 찰칵 한 번,<br><em>내 도서관에 있는지</em><br>코기가 킁킁</h1>
+      <p class="lead">표지나 바코드만 찍으면 내 서재에 쏙.<br>자주 가는 도서관에 있는지, 지금 빌릴 수 있는지 바로 알려줘요.</p>
+      <div class="stores">
+        <a class="store-btn js-appstore" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+          <span><small>무료 다운로드</small><b>App Store</b></span>
+        </a>
+        <div class="signup" id="signup">
+          <div class="android-head">안드로이드 <i>곧 출시</i></div>
+          <form class="js-form" novalidate>
+            <input type="email" name="email" placeholder="이메일 주소" autocomplete="email" inputmode="email" required />
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn sm">안드로이드 출시 알림 받기</button>
+            <div class="msg" role="status"></div>
+            <label class="consent"><input type="checkbox" name="agree" checked /><span>안드로이드 출시 알림을 위한 이메일 수집에 동의해요. <a href="#" class="js-privacy">자세히</a></span></label>
+          </form>
+          <div class="done"><img src="img/cheer.webp" alt="" /><h3>코기가 이메일을 물어 갔어요!</h3><p>안드로이드 나오면 제일 먼저 알려줄게멍</p></div>
+        </div>
       </div>
     </div>
 
     <div class="hero-visual">
       <div class="blob"></div>
       <img class="trot" src="img/fetch.webp" alt="책을 물고 총총 달려오는 코기 책댕" />
-      <!-- 책장 화면 -->
+      <!-- 서재 화면 -->
       <div class="phone"><div class="screen s-shelf">
         <div class="island"></div>
         <div class="status"><span>9:41</span><span class="bat"></span></div>
         <img class="peek-head" src="img/peek.webp" alt="" />
-        <div class="app-head"><div><small>읽고 싶은 책</small><h4>내 책장 12</h4></div></div>
-        <div class="chips"><span class="chip on">전체</span><span class="chip">서점에서</span><span class="chip">추천받음</span></div>
+        <div class="app-head"><div><small>물어온 책</small><h4>내 서재 12</h4></div></div>
+        <div class="chips"><span class="chip">전체</span><span class="chip">읽고 싶은</span><span class="chip on">도서관에 있음</span></div>
         <div class="shelf-grid">
           <div class="cover c1 new">바다 쪽<br>창문</div>
           <div class="cover c2">오후 세 시의 빵</div>
@@ -302,8 +356,8 @@
           <div class="cover c1">느린 우체통</div>
           <div class="cover c6">구름 수집가</div>
         </div>
-        <div class="toast"><img src="img/fetch.webp" alt="" /><div>코기가 물어 왔어요!<small>「바다 쪽 창문」 내 책장에 저장</small></div></div>
-        <div class="tabbar"><span class="on"><b>📚</b>책장</span><span class="snap">📷</span><span><b>📖</b>기록</span></div>
+        <div class="toast"><img src="img/fetch.webp" alt="" /><div>코기가 물어 왔어요!<small>「바다 쪽 창문」 동네 도서관 대출 가능</small></div></div>
+        <div class="tabbar"><span><b>🏠</b>오늘</span><span class="on"><b>📚</b>서재</span><span class="snap">📷</span><span><b>🐶</b>마이</span></div>
       </div></div>
     </div>
   </div>
@@ -314,7 +368,7 @@
   <section class="scene wrap reveal">
     <div class="scene-card">
       <img src="img/scene_bookstore.webp" alt="햇살 아래 책 가판대에서 책 표지를 찍는 코기" loading="lazy" />
-      <div class="cap"><h2 class="display">서점 가면 일단 표지부터 찍는 사람?</h2><p>사진첩에 묻힌 그 책들, 이제 책댕이 챙겨요.</p></div>
+      <div class="cap"><h2 class="display">서점 가면 일단 표지부터 찍는 사람?</h2><p>사진첩에 묻힌 그 책들, 도서관에 있는지까지 책댕이 챙겨요.</p></div>
     </div>
   </section>
 
@@ -324,15 +378,15 @@
       <div class="feat-copy reveal">
         <span class="step">01 찰칵 저장</span>
         <h2 class="display">표지만 찍으면<br>책 정보가 따라와요</h2>
-        <p>제목 검색할 필요 없이 찰칵. 책댕이 어떤 책인지 찾아서 내 책장에 물어다 놔요.</p>
+        <p>표지든 바코드든 찰칵. 사진첩에 찍어둔 책도 한 번에 불러와요. 내가 찍은 사진이 그대로 표지가 돼요.</p>
       </div>
       <div class="phone-wrap reveal">
         <div class="phone"><div class="screen s-cam">
           <div class="island"></div>
           <div class="status"><span>9:41</span><span class="bat"></span></div>
           <div class="viewfinder"><img src="img/scene_bookstore.webp" alt="" loading="lazy" /><div class="frame"><i></i><i></i><i></i><i></i></div></div>
-          <div class="cam-hint">표지를 네모 안에 맞춰 주세요</div>
-          <div class="found"><div class="cover c1">바다 쪽 창문</div><div><b>바다 쪽 창문</b><small>찾았어요! · 소설</small></div><span class="add">책장에 담기</span></div>
+          <div class="cam-hint">표지나 바코드를 네모 안에 맞춰 주세요</div>
+          <div class="found"><div class="cover c1">바다 쪽 창문</div><div><b>바다 쪽 창문</b><small>찾았어요! · 소설</small></div><span class="add">서재에 담기</span></div>
           <div class="cam-bar">
             <div class="thumb"></div>
             <div class="shutter"><i></i></div>
@@ -344,11 +398,37 @@
     </div>
   </section>
 
-  <!-- ───────── 2. 오늘 뭐 읽지 ───────── -->
+  <!-- ───────── 2. 도서관 ───────── -->
   <section class="feat">
     <div class="wrap feat-grid">
       <div class="feat-copy reveal">
-        <span class="step">02 오늘 뭐 읽지?</span>
+        <span class="step">02 도서관 킁킁</span>
+        <h2 class="display">사기 전에,<br>내 도서관부터 킁킁</h2>
+        <p>자주 가는 도서관을 3곳까지 등록하면, 찍은 책이 거기 있는지·지금 빌릴 수 있는지 바로 보여줘요. 서재에서 ‘도서관에 있음’만 모아 볼 수도 있어요.</p>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"></span></div>
+          <div class="sniff-row"><img src="img/sniff.webp" alt="" /><div class="bubble">킁킁, 여기 있다멍!</div></div>
+          <div class="book-mini"><div class="cover c5">숲으로 간 편지</div><div><b>숲으로 간 편지</b><small>내 서재 · 3일 전 찰칵</small></div></div>
+          <div class="lib">
+            <div class="lib-row hl"><div><b>동네 작은도서관</b><small>내 도서관</small></div><span class="tag ok">대출 가능</span></div>
+            <div class="lib-row"><div><b>구립 중앙도서관</b><small>내 도서관</small></div><span class="tag ok">대출 가능</span></div>
+            <div class="lib-row"><div><b>시립 어린이·청소년관</b><small>내 도서관</small></div><span class="tag no">대출 중</span></div>
+          </div>
+          <div class="noti">📍 내 도서관 3곳에서 찾았어요</div>
+          <div class="tabbar"><span><b>🏠</b>오늘</span><span class="on"><b>📚</b>서재</span><span class="snap">📷</span><span><b>🐶</b>마이</span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 3. 오늘 뭐 읽지 ───────── -->
+  <section class="feat">
+    <div class="wrap feat-grid">
+      <div class="feat-copy reveal">
+        <span class="step">03 오늘 뭐 읽지?</span>
         <h2 class="display">쌓아만 둔 책,<br>코기가 한 권 골라줘요</h2>
         <p>사는 거랑 읽는 건 다른 취미니까. 고민될 땐 책댕한테 맡겨요.</p>
       </div>
@@ -365,76 +445,84 @@
             <div class="pick-info"><b class="js-shuffle-title">작은 별의 지도</b><small>3주 전 서점에서 찰칵</small></div>
           </div>
           <div class="pick-btns"><span class="ghost">다시 뽑기</span><span class="solid">읽기 시작</span></div>
-          <div class="tabbar"><span class="on"><b>📚</b>책장</span><span class="snap">📷</span><span><b>📖</b>기록</span></div>
+          <div class="tabbar"><span class="on"><b>🏠</b>오늘</span><span><b>📚</b>서재</span><span class="snap">📷</span><span><b>🐶</b>마이</span></div>
         </div></div>
       </div>
     </div>
   </section>
 
-  <!-- ───────── 3. 도서관 ───────── -->
+  <!-- ───────── 4. 기록 ───────── -->
   <section class="feat">
     <div class="wrap feat-grid">
       <div class="feat-copy reveal">
-        <span class="step">03 도서관 킁킁</span>
-        <h2 class="display">사기 전에,<br>근처 도서관부터 킁킁</h2>
-        <p>찜한 책이 가까운 도서관에 있는지 바로 보여줘요. 대출 가능해지면 알려줄게요.</p>
+        <span class="step">04 가벼운 기록</span>
+        <h2 class="display">타이머 말고,<br>남기고 싶은 것만</h2>
+        <p>읽는 중·다 읽음, 몇 번째 읽는지, 읽고 싶었던 이유와 감상. 마음에 든 문장은 페이지를 찍어서 모아요.</p>
       </div>
       <div class="phone-wrap reveal">
         <div class="phone"><div class="screen">
           <div class="island"></div>
           <div class="status"><span>9:41</span><span class="bat"></span></div>
-          <div class="sniff-row"><img src="img/sniff.webp" alt="" /><div class="bubble">킁킁, 여기 있다멍!</div></div>
-          <div class="book-mini"><div class="cover c5">숲으로 간 편지</div><div><b>숲으로 간 편지</b><small>내 책장 · 3일 전 저장</small></div></div>
-          <div class="lib">
-            <div class="lib-row hl"><div><b>동네 작은도서관</b><small>도보 6분 · 0.4km</small></div><span class="tag ok">대출 가능</span></div>
-            <div class="lib-row"><div><b>구립 중앙도서관</b><small>버스 12분 · 2.1km</small></div><span class="tag ok">대출 가능</span></div>
-            <div class="lib-row"><div><b>시립 어린이·청소년관</b><small>3.4km</small></div><span class="tag no">대출 중</span></div>
+          <div class="rec">
+            <div class="rec-top"><div class="cover c2">오후 세 시의 빵</div><div><b>오후 세 시의 빵</b><small>2회독 · 12월 3일부터</small></div></div>
+            <div class="seg"><span>읽고 싶은</span><span class="on">읽는 중</span><span>다 읽음</span></div>
+            <div class="rec-card"><h5>읽고 싶었던 이유</h5><p>빵 굽는 냄새 나는 소설이 읽고 싶어서</p></div>
+            <div class="rec-card quote"><h5>모은 문장 <span>📷 p.84</span></h5><p>“오후 세 시는 무엇이든 다시 시작하기 좋은 시간이다.”</p></div>
+            <div class="rec-card"><h5>나의 감상</h5><p>두 번째 읽으니 조연이 더 좋아졌다.</p></div>
           </div>
-          <div class="noti"><span class="toggle"></span>대출 가능해지면 코기가 알려줘요</div>
-          <div class="tabbar"><span class="on"><b>📚</b>책장</span><span class="snap">📷</span><span><b>📖</b>기록</span></div>
+          <img class="rec-corgi" src="img/read_lie.webp" alt="" />
+          <div class="tabbar"><span><b>🏠</b>오늘</span><span class="on"><b>📚</b>서재</span><span class="snap">📷</span><span><b>🐶</b>마이</span></div>
         </div></div>
       </div>
     </div>
   </section>
 
-  <!-- ───────── 4. 타이머·완독 ───────── -->
-  <section class="feat">
-    <div class="wrap feat-grid">
-      <div class="feat-copy reveal">
-        <span class="step">04 같이 읽기</span>
-        <h2 class="display">읽는 동안 옆에서<br>코기도 같이 읽어멍</h2>
-        <p>독서 타이머를 켜면 책댕이 옆에 엎드려 같이 읽어요. 다 읽으면 같이 만세!</p>
+  <!-- ───────── 무료 / Pro ───────── -->
+  <section class="plans wrap reveal">
+    <h2 class="display">핵심 기능은 전부 무료</h2>
+    <p class="sub">찍고, 모으고, 도서관 확인까지 제한 없이 써요</p>
+    <div class="plan-grid">
+      <div class="plan">
+        <h3>무료 <i>광고 있음</i></h3>
+        <ul>
+          <li>찰칵 저장·사진첩 불러오기 무제한</li>
+          <li>내 도서관 3곳 소장·대출 확인</li>
+          <li>기록·모은 문장·기본 통계</li>
+          <li>기기 백업 파일로 기록 지키기</li>
+        </ul>
       </div>
-      <div class="phone-wrap reveal">
-        <div class="phone"><div class="screen s-timer">
-          <div class="island"></div>
-          <div class="status"><span>9:41</span><span class="bat"></span></div>
-          <div class="timer-book">지금 읽는 책<b>오후 세 시의 빵</b></div>
-          <div class="timer js-timer">00:23:41</div>
-          <div class="read-wrap"><img src="img/read_lie.webp" alt="" /></div>
-          <div class="progress"><i></i></div>
-          <div class="prog-label"><span>187 / 260쪽</span><span>완독까지 73쪽</span></div>
-          <div class="timer-btns"><span class="ghost">일시정지</span><span class="solid">기록하기</span></div>
-          <div class="tabbar"><span><b>📚</b>책장</span><span class="snap">📷</span><span class="on"><b>📖</b>기록</span></div>
-        </div></div>
+      <div class="plan pro">
+        <h3>Pro <i>월 3,900원</i></h3>
+        <ul>
+          <li>광고 없이 깔끔하게</li>
+          <li>로그인하면 여러 기기에서 동기화</li>
+          <li>연 24,000원으로 더 싸게</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <!-- ───────── 하단 CTA ───────── -->
   <section class="final wrap reveal">
-    <h2 class="display">책댕이 곧 찾아갈게요</h2>
-    <p class="sub">출시 소식을 제일 먼저 받아보세요</p>
-    <div class="signup">
+    <h2 class="display">지금 iPhone에서 만나요</h2>
+    <p class="sub">안드로이드는 곧 출시돼요. 알림 받아두면 바로 알려줄게요.</p>
+    <div class="stores">
       <img class="peek-top" src="img/peek.webp" alt="" />
-      <form class="js-form" novalidate>
-        <input type="email" name="email" placeholder="이메일 주소" autocomplete="email" inputmode="email" required />
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button type="submit" class="btn">출시 알림 받기</button>
-        <div class="msg" role="status"></div>
-        <label class="consent"><input type="checkbox" name="agree" checked /><span>출시 알림을 위한 이메일 수집에 동의해요. <a href="#" class="js-privacy">자세히</a></span></label>
-      </form>
-      <div class="done"><img src="img/cheer.webp" alt="" /><h3>코기가 이메일을 물어 갔어요!</h3><p>출시하면 제일 먼저 알려줄게멍</p></div>
+      <a class="store-btn js-appstore" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+        <span><small>무료 다운로드</small><b>App Store</b></span>
+      </a>
+      <div class="signup">
+        <div class="android-head">안드로이드 <i>곧 출시</i></div>
+        <form class="js-form" novalidate>
+          <input type="email" name="email" placeholder="이메일 주소" autocomplete="email" inputmode="email" required />
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn sm">안드로이드 출시 알림 받기</button>
+          <div class="msg" role="status"></div>
+          <label class="consent"><input type="checkbox" name="agree" checked /><span>안드로이드 출시 알림을 위한 이메일 수집에 동의해요. <a href="#" class="js-privacy">자세히</a></span></label>
+        </form>
+        <div class="done"><img src="img/cheer.webp" alt="" /><h3>코기가 이메일을 물어 갔어요!</h3><p>안드로이드 나오면 제일 먼저 알려줄게멍</p></div>
+      </div>
     </div>
   </section>
 </main>
@@ -445,7 +533,7 @@
   <h4>개인정보 수집·이용 안내</h4>
   <table>
     <tr><td>수집 항목</td><td>이메일 주소</td></tr>
-    <tr><td>이용 목적</td><td>책댕 출시 및 베타 테스트 안내</td></tr>
+    <tr><td>이용 목적</td><td>책댕 안드로이드 출시 및 베타 테스트 안내</td></tr>
     <tr><td>보유 기간</td><td>출시 안내 후 3개월 또는 요청 시 즉시 삭제</td></tr>
   </table>
   <p>동의하지 않을 수 있으며, 이 경우 출시 알림을 받을 수 없어요. 삭제 요청: 인스타 DM @chaekdaeng</p>
@@ -459,6 +547,9 @@
   const params = new URLSearchParams(location.search);
   const source = params.get("utm_source") || (document.referrer.includes("instagram") ? "instagram" : "direct");
   const content = params.get("utm_content") || "";
+  // ▼ 앱스토어 주소 (utm은 앱스토어로 안 넘어가서 그대로 둠)
+  const APP_STORE_URL = "https://apps.apple.com/kr/app/id0000000000";
+  document.querySelectorAll(".js-appstore").forEach(a => a.href = APP_STORE_URL);
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   document.querySelectorAll(".js-privacy").forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById("privacy").showModal(); });
@@ -469,7 +560,7 @@
       s.querySelector(".done").style.display = "block";
     });
   }
-  try { if (localStorage.getItem("cd_joined")) showDone(); } catch(e) {}
+  try { if (localStorage.getItem("cd_android")) showDone(); } catch(e) {}
 
   document.querySelectorAll(".js-form").forEach(form => {
     form.addEventListener("submit", async e => {
@@ -484,12 +575,12 @@
       btn.disabled = true; btn.textContent = "코기가 물어가는 중…";
       try {
         await fetch(ENDPOINT, { method:"POST", mode:"no-cors",
-          body:new URLSearchParams({ email, source, content, ua:navigator.userAgent.slice(0,200) }) });
-        try { localStorage.setItem("cd_joined","1"); } catch(e) {}
+          body:new URLSearchParams({ email, source, content: content ? "android|" + content : "android", ua:navigator.userAgent.slice(0,200) }) });
+        try { localStorage.setItem("cd_android","1"); } catch(e) {}
         showDone();
       } catch (err) {
         msg.textContent = "잠깐 문제가 생겼어요. 다시 시도해 주세요.";
-        btn.disabled = false; btn.textContent = "출시 알림 받기";
+        btn.disabled = false; btn.textContent = "안드로이드 출시 알림 받기";
       }
     });
   });
@@ -508,10 +599,6 @@
   }
   setInterval(shuffle, 4200);
 
-  // 독서 타이머
-  const tm = document.querySelector(".js-timer");
-  let sec = 23*60 + 41;
-  setInterval(() => { sec++; const h=String(Math.floor(sec/3600)).padStart(2,"0"), m=String(Math.floor(sec%3600/60)).padStart(2,"0"), s=String(sec%60).padStart(2,"0"); tm.textContent = `${h}:${m}:${s}`; }, 1000);
 
   // 스크롤 등장
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold:.15 });
